@@ -46,7 +46,7 @@ class HomeworkTest extends TestCase
         $this->assertFalse(HomeworkGrader::readable(['kind' => 'text', 'text' => '']));
         $this->assertTrue(HomeworkGrader::readable(['kind' => 'document', 'mime' => 'application/pdf']));
         $this->assertTrue(HomeworkGrader::readable(['kind' => 'document', 'mime' => 'application/octet-stream', 'name' => 'javob.TXT']));
-        $this->assertFalse(HomeworkGrader::readable(['kind' => 'document', 'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'name' => 'a.docx']));
+        $this->assertTrue(HomeworkGrader::readable(['kind' => 'document', 'mime' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'name' => 'a.docx']));
         $this->assertFalse(HomeworkGrader::readable(['kind' => 'video']));
         $this->assertFalse(HomeworkGrader::readable(['kind' => 'link', 'text' => 'https://x.uz']));
     }
